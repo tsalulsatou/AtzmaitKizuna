@@ -1,0 +1,12 @@
+# build output
+build/
+target_rs
+attacker_rs
+
+# editor / OS noise
+*.o
+*.swp
+.DS_Store
+# python
+__pycache__/
+*.pyc
