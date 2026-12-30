@@ -17,6 +17,7 @@ A two-party local privilege-escalation exploit for **CloudLinux 9.9**
   be overridden at build time.
 * On success the target gets real root (`uid=euid=0`) and relays a root shell back to the attacker's
   terminal over the control connection.
+* **Notice**: This chain won't work on Kernels that have the patch for Use-After-Rebirth vulnerabilities, it broke the chain at CVE-2026-157637. To avoid this block we need to only use `a970e67a3d50` for a stack write primitive, but I found no way to leak the canary.
 
 ---
 
