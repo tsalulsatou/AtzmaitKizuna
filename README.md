@@ -1,4 +1,4 @@
-# AtzmaitKizuna PoC — Linux kernel LPE via dual-stack socket ops + shutdown/listen backlog race (CloudLinux 9.9)
+# AtzmaitKizuna — Linux kernel LPE via dual-stack socket ops + shutdown/listen backlog race (CloudLinux 9.9)
 
 A two-party local privilege-escalation exploit for **CloudLinux 9.9**
 (`5.14.0-741.22.1.el9_9.x86_64`), combining two upstream TCP fixes:
@@ -6,7 +6,7 @@ A two-party local privilege-escalation exploit for **CloudLinux 9.9**
 * `a970e67a3d50` — *tcp: restore IPv6 operations when reconnecting a reused dual-stack socket*
 * `5fa1d7b4f529` — *tcp: Don't queue skb to listener's backlog* (CVE-2026-157637)
 
-* **Target side needs no privileges**: a plain user process, no root, no userns, no capabilities,
+* **Target side needs no privileges**: a plain user process, no root, no userns, no extra module loading, no capabilities,
   no special mounts. It only uses ordinary syscalls: sockets, `getsockname`, `shutdown`/`listen`,
   SysV message queues, pipes, `fcntl` and `sched_setaffinity`.
 * **Attacker side** needs raw sockets and `TCP_REPAIR`, so it runs as root on a separate host
